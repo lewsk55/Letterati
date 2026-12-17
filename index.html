@@ -9,7 +9,7 @@
 <title>Letterati: A Wordlike Deckbuilder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
    LETTERATI, a letter-forging roguelike (prototype)
@@ -1301,6 +1301,144 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .tile.locked{filter:grayscale(.85);opacity:.42}
 .tile.locked::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#9E3B2E;font-size:1.1em}
 </style>
+<style id="pbLook">
+/* ============================================================
+   v0.52c Paperback look. Mid-century paperback covers: flat color
+   fields, a geometric sans (Jost), ink outlines and hard offset
+   shadows. Light is white paper with tangerine and teal; dark
+   ("Paperback Night") is deep slate with the same structure, softer
+   outlines and deep shadows. Built on the shared tokens, so the
+   game's own rules keep working; this sheet sits last and wins.
+   ============================================================ */
+:root{
+  --ink:#1C2440; --ink-soft:#5B6382;
+  --page:#F5F6F9; --page-deep:#E8EBF2;
+  --tile:#FFFFFF; --tile-edge:#1C2440;
+  --brass:#F26A2E; --brass-deep:#C9521C;
+  --oxblood:#E0443A; --moss:#13807A; --paper:#FFFFFF;
+  --serif:"Jost","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --ui:"Jost","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --pb-line:#1C2440; --pb-shadow:#1C2440; --pb-surface:#FFFFFF; --pb-surface2:#F0F2F7;
+  --pb-band:#F26A2E; --pb-band-ink:#FFFFFF; --pb-teal:#13807A; --pb-sky:#BFE3E6;
+  --pb-tile:#FFFFFF; --pb-tile-ink:#1C2440; --pb-tile-line:#1C2440; --pb-tile-shadow:#1C2440;
+  --pb-w:2.5px; --pb-off:3px;
+}
+:root[data-theme="dark"]{
+  --ink:#ECEEF4; --ink-soft:#9AA2B8;
+  --page:#151923; --page-deep:#0F121A;
+  --tile:#EFEAE0; --tile-edge:#3A4259;
+  --brass:#F07A42; --brass-deep:#F39A6C;
+  --oxblood:#F06659; --moss:#2FA89C; --paper:#1F2433;
+  --pb-line:#3A4259; --pb-shadow:#090B11; --pb-surface:#1F2433; --pb-surface2:#272D3F;
+  --pb-band:#E8703A; --pb-band-ink:#FFFFFF; --pb-teal:#2FA89C; --pb-sky:#2C4C5C;
+  --pb-tile:#EFEAE0; --pb-tile-ink:#1A1F30; --pb-tile-line:#090B11; --pb-tile-shadow:#090B11;
+}
+/* ground */
+body,:root[data-theme="dark"] body{background:var(--page) !important;color:var(--ink);font-family:var(--ui);line-height:1.15}   /* Jost's default line box is ~1.45; hold the old ~1.15 so layout budgets don't move */
+body::before,:root[data-theme="dark"] body::before{display:none}
+.sheet{background:var(--page)}
+/* type */
+.brand{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.brand .amp{color:var(--pb-band)}
+.brand-sub,.title-art{color:var(--pb-band)}
+.sheet-title,.over-result,.chal-name,.boss-name,.sum-round,.csf-name,.win-hero-v{font-family:var(--serif);font-weight:800;letter-spacing:-.01em}
+/* outlined, hard-shadowed surfaces */
+.offer,.cs-card,.cs-feature,.lb-row,.daily-card,.def-strip,.canvas-wrap,.sum-card,.chal-reward,.perk-card,
+.rank-row,.deck-group,.intro-boss,.deck-boss,.dw-item,.reshuf-card,.clone-choice,.vowel-choice,.win-sheet .stat-line{
+  background:var(--pb-surface) !important;border:var(--pb-w) solid var(--pb-line) !important;box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-shadow) !important;color:var(--ink)}
+.lb-row,.daily-card,.rank-row{box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-sky) !important}
+:root[data-theme="dark"] .lb-row,:root[data-theme="dark"] .daily-card,:root[data-theme="dark"] .rank-row{box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-shadow) !important}
+.offer,.cs-card,.cs-feature,.canvas-wrap,.def-strip,.sum-card,.chal-reward,.perk-card{border-radius:12px !important}
+.rank-row{border-radius:9px !important}
+/* tiles */
+.tile,.deck-tile .tile,.pp-tile,.mini-tile,.win-slug{
+  background:var(--pb-tile) !important;color:var(--pb-tile-ink) !important;border:var(--pb-w) solid var(--pb-tile-line) !important;
+  box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-tile-shadow) !important;border-radius:9px !important;
+  font-family:var(--serif);font-weight:700}
+.tile .val{color:var(--brass-deep);font-family:var(--ui);font-weight:800}
+:root[data-theme="dark"] .tile .val{color:#C9521C}
+.tile.selected,.tile.picked,.tile.on-canvas{transform:translateY(-2px)}
+/* buttons */
+.menu-btn{background:var(--pb-band);color:var(--pb-band-ink);border:var(--pb-w) solid var(--pb-line);border-radius:12px;box-shadow:4px 4px 0 var(--pb-shadow);font-family:var(--ui);font-weight:700;letter-spacing:.01em}
+.menu-btn.alt{background:var(--pb-surface);color:var(--ink)}
+.menu-btn:active,.btn:active,.buy-btn:active,.next-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pb-shadow)}
+.btn{font-family:var(--ui);font-weight:700;border:var(--pb-w) solid var(--pb-line) !important;box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-shadow)}
+.btn-primary{background:var(--pb-teal);color:#fff}
+.btn-warn,#discardBtn{background:var(--oxblood);color:#fff}
+.btn-ghost{background:var(--pb-surface);color:var(--ink)}
+.buy-btn{background:var(--pb-band);color:#fff;border:2px solid var(--pb-line);border-radius:8px;box-shadow:2px 2px 0 var(--pb-shadow)}
+.next-btn{background:var(--ink);color:var(--page);border:var(--pb-w) solid var(--pb-line);box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-band);font-family:var(--ui);font-weight:700}
+.reroll-btn{background:var(--pb-surface);border:var(--pb-w) solid var(--pb-line);box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-shadow);color:var(--ink)}
+.icon-btn{background:var(--pb-surface);border:2px solid var(--pb-line);border-radius:10px;box-shadow:2px 2px 0 var(--pb-shadow);color:var(--ink) !important}
+.pause-fab{background:var(--pb-surface);color:var(--ink);border:2px solid var(--pb-line);box-shadow:2px 2px 0 var(--pb-shadow)}
+.field input,#seedInput{background:var(--pb-surface);color:var(--ink);border:2px solid var(--pb-line);border-radius:10px;font-family:var(--ui)}
+/* HUD band */
+#hud,:root[data-theme="dark"] #hud{background:var(--pb-band) !important;border-bottom:var(--pb-w) solid var(--pb-line);border-radius:0 0 16px 16px;backdrop-filter:none;box-shadow:0 var(--pb-off) 0 var(--pb-shadow)}
+#hud, #hud *{color:var(--pb-band-ink)}
+#hud .bar{background:rgba(255,255,255,.3);border:2px solid var(--pb-line)}
+#hud #sideJob,#sideJob{background:var(--pb-surface) !important;border:2px solid var(--pb-line);color:var(--ink)}
+#hud #sideJob *{color:var(--ink)}
+body.boss-round #hud{box-shadow:0 var(--pb-off) 0 var(--oxblood)}
+.bar{background:var(--pb-surface2);border:2px solid var(--pb-line)}
+/* desk select */
+.cs-slot{background:var(--pb-surface);border:var(--pb-w) solid var(--pb-line);border-radius:12px;box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-shadow)}
+.cs-slot.picked,:root[data-theme="dark"] .cs-slot.picked{background:#FFF1E6;border-color:var(--pb-band);box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-band)}
+:root[data-theme="dark"] .cs-slot.picked{background:#3A2A22}
+.cs-slot.unknown{background:var(--ink);color:var(--page);border-color:var(--pb-line)}
+:root[data-theme="dark"] .cs-slot.unknown{background:#0F121A;color:#5B6382}
+.csf-portrait,:root[data-theme="dark"] .csf-portrait{background:var(--pb-sky) !important;border:var(--pb-w) solid var(--pb-line);border-radius:12px}
+.cs-asc-chip{border:2px solid var(--pb-line);border-radius:9px;background:var(--pb-surface);color:var(--ink-soft)}
+.cs-asc-chip.picked,.cs-asc-chip.on{background:var(--ink);color:var(--page)}
+/* shop rarities keep their color as the left rule */
+.offer.r-rare{border-left-width:6px !important;border-left-color:#3B6FE0 !important}
+.offer.r-epic{border-left-width:6px !important;border-left-color:#9B4FD1 !important}
+.offer.r-legendary{border-left-width:6px !important;border-left-color:#E2A12B !important}
+.offer.on-sale{box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-band) !important}
+:root[data-theme="dark"] .offer.r-legendary,:root[data-theme="dark"] .offer.r-epic{background:var(--pb-surface) !important}
+/* boss and danger */
+.boss-sheet .boss-badge,.boss-badge{background:var(--oxblood);color:#fff;border:2px solid var(--pb-line);border-radius:8px}
+/* toasts */
+.toast{background:var(--ink);color:var(--page);border:2px solid var(--pb-line);border-radius:12px;box-shadow:var(--pb-off) var(--pb-off) 0 var(--pb-band);font-family:var(--ui);font-weight:600}
+/* options switch */
+.theme-switch{border:2px solid var(--pb-line)}
+/* coin glyphs and highlights */
+.coins,.purse,.sum-purse,.gild-price{color:var(--pb-band)}
+#hud .coins{color:var(--pb-band-ink)}
+.eyebrow,.cs-eyebrow,.sum-eyebrow,.chal-eyebrow,.boss-kicker,.dc-head{color:var(--pb-band) !important;font-family:var(--ui);font-weight:700}
+:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .dc-head{color:#F39A6C !important}
+.howto b{color:var(--pb-band)}
+.ver{color:var(--ink-soft)}
+#hud .pause-fab,.pause-fab{color:var(--ink) !important}
+:root[data-theme="dark"] .offer.r-rare .o-kind{color:#8FA8FF}
+:root[data-theme="dark"] .offer.r-epic .o-kind{color:#D29BF0}
+:root[data-theme="dark"] .offer .o-kind{color:#F39A6C}
+.opt-row{border-bottom:2px solid var(--pb-surface2)}
+/* debug menu */
+.dbg-sheet{text-align:center;padding-top:28px}
+.dbg-note{max-width:320px;margin:6px auto 14px;color:var(--ink-soft);font-size:.85rem;line-height:1.4}
+.dbg-label{font-weight:700;font-size:.8rem;color:var(--pb-band);margin:14px auto 6px}
+.dbg-seed{display:flex;gap:8px;max-width:320px;margin:0 auto}
+.dbg-seed input{flex:1;font-size:16px;padding:10px 12px;letter-spacing:.08em;text-transform:uppercase}
+.dbg-seed .menu-btn{margin:0;width:auto;padding:10px 14px;font-size:.85rem}
+.dbg-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px;margin:0 auto}
+.dbg-chip{min-height:40px;min-width:48px;padding:8px 12px;border:2px solid var(--pb-line);border-radius:10px;background:var(--pb-surface);color:var(--ink);font:600 .85rem var(--ui);box-shadow:2px 2px 0 var(--pb-shadow);cursor:pointer}
+.dbg-chip.on{background:var(--ink);color:var(--page)}
+#dbgStart{margin-top:20px}
+/* keep the play screen's vertical budget the same as before the look (layout guard) */
+#hud{padding-bottom:7px}
+#hud .bar{height:8px;border-width:1.5px}
+#hud #sideJob,#sideJob{border-width:1.5px;padding-top:1px;padding-bottom:1px}
+.live-word{line-height:18px}
+button,input{line-height:1.15}   /* buttons do not inherit line-height; hold the old metrics */
+/* Play-screen outlines drawn as inset rings: same look, zero layout cost, so the
+   screen-fit budget matches the pre-Paperback build exactly. */
+.canvas-wrap,.def-strip{border:0 !important;box-shadow:inset 0 0 0 var(--pb-w) var(--pb-line), var(--pb-off) var(--pb-off) 0 var(--pb-shadow) !important}
+#actionsRow .btn,.actions .btn,#discardBtn{border:0 !important;box-shadow:inset 0 0 0 var(--pb-w) var(--pb-line), var(--pb-off) var(--pb-off) 0 var(--pb-shadow) !important}
+.canvas-foot .icon-btn,.hand-meta .icon-btn{border:0 !important;box-shadow:inset 0 0 0 2px var(--pb-line), 2px 2px 0 var(--pb-shadow) !important}
+#hud #sideJob,#sideJob{border:0 !important;box-shadow:inset 0 0 0 1.5px var(--pb-line)}
+#hud .bar{border:0;box-shadow:inset 0 0 0 1.5px var(--pb-line)}
+
+</style>
 </head>
 <body>
 <div id="dangerHalo" aria-hidden="true"></div>
@@ -1723,6 +1861,21 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 </div>
 
 <!-- ===== Options (title) ===== -->
+<!-- v0.52c: hidden debug menu (four taps in the bottom-right corner) -->
+<div class="overlay hidden" id="debugScreen">
+  <div class="sheet sheet-center dbg-sheet">
+    <div class="sheet-title">Debug run</div>
+    <p class="dbg-note">Plays any seed with any desk. It does not use up the daily, unlock anything or reach the leaderboard.</p>
+    <div class="dbg-label">Seed</div>
+    <div class="field dbg-seed"><input id="dbgSeed" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" /><button class="menu-btn alt" id="dbgRoll" type="button">New seed</button></div>
+    <div class="dbg-label">Desk</div>
+    <div class="dbg-chips" id="dbgDesks"></div>
+    <div class="dbg-label">Ascension</div>
+    <div class="dbg-chips" id="dbgAsc"></div>
+    <button class="menu-btn" id="dbgStart" type="button">Start debug run</button>
+    <button class="menu-btn alt" id="dbgClose" type="button">Close</button>
+  </div>
+</div>
 <div class="overlay hidden" id="optionsScreen">
   <div class="sheet sheet-center">
     <div class="over-result">Options</div>
@@ -1747,7 +1900,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <script src="letterati-dictionary.js"></script>
 <script src="letterati-verbs.js"></script>
 <script src="letterati-common.js"></script>
-<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52b",inferQuitOnPagehide:false};</script>
+<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52c",inferQuitOnPagehide:false};</script>
 <script>
 /* ============================================================
    pbs-telemetry.js: PBS Games shared telemetry module (v1.1)
@@ -2215,7 +2368,7 @@ const TWO_LETTER_DROPPED = [];
 /* ============================================================
    Config / tunables
    ============================================================ */
-const VERSION = "0.52b";
+const VERSION = "0.52c";
 /* v0.51a analytics: PGames event stream (PBS Games Analytics Approach v1).
    Each call is one push onto the telemetry queue inside try/catch. The network
    runs on the module's own timer, so nothing here can slow scoring or throw into
@@ -2893,7 +3046,7 @@ function markDailyDone(){
 function closeOutStaleSave(){
   let d; try{ d=JSON.parse(localStorage.getItem(SAVE_KEY)); }catch(e){ return; }
   if(!d || d.v!==SAVE_VERSION) return;
-  const stale = (d.runRounds!==WIN_LEVEL) || (d.mode!=="daily" && !devMode());
+  const stale = (d.runRounds!==WIN_LEVEL) || (d.mode!=="daily" && !devMode() && !d.debugRun);   // v0.52c: debug saves are kept
   if(!stale) return;
   if(d.mode==="daily" && d.dailyDate===localDateKey()){
     saveDaily({date:d.dailyDate, seed:d.seed, status:"done", character:d.character||"writer", ascension:+d.ascension||0,
@@ -2977,38 +3130,41 @@ function startDailyCountdown(){
    Sent through the phone's share sheet when it can take files, downloaded otherwise. */
 function shareCardRoundRect(x,ctx,l,t,w,h,r){ ctx.beginPath(); ctx.moveTo(l+r,t); ctx.arcTo(l+w,t,l+w,t+h,r); ctx.arcTo(l+w,t+h,l,t+h,r); ctx.arcTo(l,t+h,l,t,r); ctx.arcTo(l,t,l+w,t,r); ctx.closePath(); }
 function drawShareCard(d){
+  // v0.52c: Paperback look. White sheet, tangerine band, ink outlines, hard offset shadows.
   const W=1080, H=1080, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   const x=cv.getContext("2d");
-  const INK="#23202E", SOFT="#6A6478", PAGE="#E7DCC4", PAPER="#FBF6EA", TILE="#F6EFDD", EDGE="#D8C8A4", BRASS="#8A6418", MOSS="#3C6E63";
-  const SERIF='"Fraunces", Georgia, "Times New Roman", serif', UI='"Helvetica Neue", Arial, sans-serif';
-  x.fillStyle=PAGE; x.fillRect(0,0,W,H);
-  x.fillStyle=PAPER; shareCardRoundRect(0,x,60,60,W-120,H-120,48); x.fill();
-  x.strokeStyle=EDGE; x.lineWidth=4; x.stroke();
+  const INK="#1C2440", SOFT="#5B6382", BAND="#F26A2E", TEAL="#13807A", SKY="#BFE3E6", WHITE="#FFFFFF", GROUND="#F5F6F9";
+  const F='"Jost", "Futura", "Avenir Next", "Helvetica Neue", Arial, sans-serif';
+  const box=(l,t,w,h,r,fill,off,shadow)=>{ x.fillStyle=shadow||INK; shareCardRoundRect(0,x,l+off,t+off,w,h,r); x.fill();
+    x.fillStyle=fill; shareCardRoundRect(0,x,l,t,w,h,r); x.fill(); x.strokeStyle=INK; x.lineWidth=6; x.stroke(); };
+  x.fillStyle=GROUND; x.fillRect(0,0,W,H);
+  box(70,70,W-140,H-150,40,WHITE,14);
+  // tangerine band across the top of the sheet
+  x.save(); shareCardRoundRect(0,x,70,70,W-140,H-150,40); x.clip(); x.fillStyle=BAND; x.fillRect(70,70,W-140,250);
+  x.fillStyle=INK; x.fillRect(70,317,W-140,6); x.restore();
+  x.strokeStyle=INK; x.lineWidth=6; shareCardRoundRect(0,x,70,70,W-140,H-150,40); x.stroke();
   x.textAlign="center"; x.textBaseline="alphabetic";
-  x.fillStyle=INK; x.font=`700 104px ${SERIF}`; x.fillText("Letterati", W/2, 220);
-  x.fillStyle=BRASS; x.font=`800 30px ${UI}`;
-  const dateTxt=("Daily press · "+prettyDate(d.date||localDateKey())).toUpperCase();
-  x.fillText(dateTxt.split("").join(String.fromCharCode(8202)), W/2, 284);
+  x.fillStyle=WHITE; x.font=`800 112px ${F}`; x.fillText("Letterati", W/2, 214);
+  x.font=`600 34px ${F}`; x.fillText("Daily press, "+prettyDate(d.date||localDateKey()), W/2, 276);
   const who=(CHARACTERS[d.character]||CHARACTERS.writer).name.replace(/^The /,"");
   const res = d.wonRun ? ("Cleared all "+WIN_LEVEL+" rounds") : ("Reached round "+(d.finalRound||1)+" of "+WIN_LEVEL);
-  x.fillStyle=d.wonRun?MOSS:SOFT; x.font=`700 44px ${UI}`; x.fillText(res, W/2, 380);
-  x.fillStyle=SOFT; x.font=`500 36px ${UI}`; x.fillText(who+" · A"+(+d.ascension||0), W/2, 436);
-  x.fillStyle=INK; x.font=`700 150px ${SERIF}`; x.fillText((d.runScore||0).toLocaleString(), W/2, 610);
-  x.fillStyle=SOFT; x.font=`700 30px ${UI}`; x.fillText("POINTS", W/2, 656);
+  x.fillStyle=d.wonRun?TEAL:INK; x.font=`700 46px ${F}`; x.fillText(res, W/2, 402);
+  x.fillStyle=SOFT; x.font=`500 36px ${F}`; x.fillText(who+", A"+(+d.ascension||0), W/2, 452);
+  x.fillStyle=INK; x.font=`800 150px ${F}`; x.fillText((d.runScore||0).toLocaleString(), W/2, 608);
+  x.fillStyle=SOFT; x.font=`600 32px ${F}`; x.fillText("points", W/2, 652);
   const word=String(d.bestWord||"").replace(/[^A-Z]/gi,"").toUpperCase().slice(0,12);
   if(word){
-    x.fillStyle=BRASS; x.font=`800 28px ${UI}`; x.fillText("BEST WORD", W/2, 724);
-    const n=word.length, gap=10, maxW=W-200, tw=Math.min(96, Math.floor((maxW-gap*(n-1))/n)), th=Math.round(tw*1.15);
-    let left=(W-(tw*n+gap*(n-1)))/2; const top=752;
+    x.fillStyle=BAND; x.font=`700 32px ${F}`; x.fillText("Best word", W/2, 722);
+    const n=word.length, gap=14, maxW=W-240, tw=Math.min(92, Math.floor((maxW-gap*(n-1))/n)), th=Math.round(tw*1.12);
+    let left=(W-(tw*n+gap*(n-1)))/2; const top=748;
     for(const ch of word){
-      x.fillStyle=TILE; shareCardRoundRect(0,x,left,top,tw,th,Math.round(tw*0.16)); x.fill();
-      x.strokeStyle=EDGE; x.lineWidth=3; x.stroke();
-      x.fillStyle=INK; x.font=`700 ${Math.round(tw*0.62)}px ${SERIF}`; x.textBaseline="middle"; x.fillText(ch, left+tw/2, top+th/2+2); x.textBaseline="alphabetic";
+      box(left,top,tw,th,Math.round(tw*0.16),WHITE,6);
+      x.fillStyle=INK; x.font=`700 ${Math.round(tw*0.6)}px ${F}`; x.textBaseline="middle"; x.fillText(ch, left+tw/2, top+th/2+3); x.textBaseline="alphabetic";
       left+=tw+gap;
     }
-    x.fillStyle=INK; x.font=`700 40px ${UI}`; x.fillText((+d.bestScore||0).toLocaleString()+" pts", W/2, top+th+58);
+    x.fillStyle=INK; x.font=`700 40px ${F}`; x.fillText((+d.bestScore||0).toLocaleString()+" pts", W/2, top+th+60);
   }
-  x.fillStyle=SOFT; x.font=`500 28px ${UI}`; x.fillText("lewsk55.github.io/Letterati", W/2, H-86);
+  x.fillStyle=SOFT; x.font=`500 28px ${F}`; x.fillText("lewsk55.github.io/Letterati", W/2, H-40);
   return cv;
 }
 async function shareDailyCard(){
@@ -7121,7 +7277,7 @@ function closeSummary(){ $("summaryScreen").classList.add("hidden"); }
 /* ---------- WIN (cleared all 10 rounds) ---------- */
 function showWin(info){
   const _openBefore = CHAR_ORDER.filter(id=>charUnlocked(id));
-  const newRung = recordAscWin(G.character||"writer", ascLevel());   // unlocks the next rung for this desk
+  const newRung = G.debugRun ? false : recordAscWin(G.character||"writer", ascLevel());   // v0.52c: debug runs unlock nothing   // unlocks the next rung for this desk
   const _newDesks = devMode() ? [] : CHAR_ORDER.filter(id=>charUnlocked(id) && !_openBefore.includes(id));
   hideGame();
   $("shopScreen").classList.add("hidden");
@@ -9334,7 +9490,7 @@ function statInit(seed){
     runId:(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():("run-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)),
     startedAt:new Date().toISOString(), words:[], shops:[], rounds:[], challenges:[], bossLog:null, result:null,
     mode:G.mode||"free", dailyDate:G.dailyDate||null, dev:!!G.dev, mystery:[], draft:null,
-    finalRound:1, finalDeck:null, runMs:0, runScore:0, bestWord:"", bestScore:0, runRounds:WIN_LEVEL };   // v0.52a: runRounds splits 5- from 6-round runs
+    finalRound:1, finalDeck:null, runMs:0, runScore:0, bestWord:"", bestScore:0, runRounds:WIN_LEVEL, debug:!!G.debugRun };   // v0.52c: debug   // v0.52a: runRounds splits 5- from 6-round runs
   G._curShop=null;
 }
 function statWord(word, score, len){
@@ -10462,7 +10618,7 @@ function save(){
     tickFlush();
     const ids=a=>a.map(c=>c.id);
     const data={
-      v:SAVE_VERSION, runRounds:WIN_LEVEL, phase, seed:G.seed, level:G.level, hearts:G.hearts, coins:G.coins, handSize:G.handSize,
+      v:SAVE_VERSION, runRounds:WIN_LEVEL, debugRun:!!G.debugRun, phase, seed:G.seed, level:G.level, hearts:G.hearts, coins:G.coins, handSize:G.handSize,
       character:G.character||"writer", ascension:+G.ascension||0, ascLadder:2, proofStage:+G.proofStage||0,
       mode:G.mode||"free", dailyDate:G.dailyDate||null, dev:!!G.dev, pendingFreeGild:+G.pendingFreeGild||0,
       sideJob:G.sideJob||null, lastSideJobKey:G.lastSideJobKey||null, roundStartMs:G._roundStartMs||0,
@@ -10490,7 +10646,7 @@ function continueRun(){
   G.ascension = Math.max(0, Math.min(MAX_ASC, (+d.ascension||0) - ((d.ascLadder!==2 && (+d.ascension||0)>=4)?1:0)));   // v0.5d: old-ladder save
   G.proofStage = +d.proofStage||0;
   // v0.5a: saves from before the daily build carry no mode; they resume as free play
-  G.mode = d.mode==="daily" ? "daily" : "free"; G.dailyDate=d.dailyDate||null; G.dev=!!d.dev;
+  G.mode = d.mode==="daily" ? "daily" : "free"; G.dailyDate=d.dailyDate||null; G.dev=!!d.dev; G.debugRun=!!d.debugRun;
   G.pendingFreeGild=+d.pendingFreeGild||0; G.sideJob=d.sideJob||null; G.lastSideJobKey=d.lastSideJobKey||null; G._roundStartMs=+d.roundStartMs||0;
   G.seed=d.seed; G.level=d.level; G.hearts=d.hearts; G.coins=d.coins; G.handSize=d.handSize;
   G.infinite=!!d.infinite; G.wonRun=!!d.wonRun;
@@ -10581,7 +10737,7 @@ function renderLeaderboard(){
   const box=$("leaderboard"); if(!box) return;
   let runs=[]; try{ runs=allRuns()||[]; }catch(e){ runs=[]; }
   const cut=lbClearedAt();   // v0.51t: runs from before a clear stay off the board
-  const top=runs.filter(r=>(r&&r.runScore||0)>0 && (!cut || (r.startedAt||"")>cut))
+  const top=runs.filter(r=>(r&&r.runScore||0)>0 && !r.debug && (!cut || (r.startedAt||"")>cut))   // v0.52c: debug runs stay off
                 .sort((a,b)=>(b.runScore||0)-(a.runScore||0))
                 .slice(0,5);
   if(!top.length){
@@ -10741,7 +10897,9 @@ function beginSelectedRun(){
 /* ============================================================
    New run / boot
    ============================================================ */
+let _debugNext=false;   // v0.52c: set by the debug menu for the next newRun only
 function newRun(seed, charId, asc, mode){
+  const debugRun=_debugNext; _debugNext=false;
   flushAbandonedSave();   // v0.5a telemetry: a saved run being replaced still gets recorded
   clearSave();
   cardSeq=0;
@@ -10751,7 +10909,8 @@ function newRun(seed, charId, asc, mode){
   G.proofStage = 0;
   G.mode = (mode==="daily") ? "daily" : "free";
   G.dailyDate = G.mode==="daily" ? localDateKey() : null;
-  G.dev = devMode();
+  G.dev = devMode() || debugRun;
+  G.debugRun = debugRun;   // v0.52c: no unlocks, no leaderboard, no daily
   G.pendingFreeGild=0; G.sideJob=null; G.lastSideJobKey=null; G._roundStartMs=0; G.draft=null;
   G.level=1; G.hearts=startHearts(); G.coins=0; G.handSize=START_HAND+(charDef().handSizeDelta||0);
   G.perks={firstUp:{},lastUp:{},discardMoneyBoost:false,interest:false,twinsies:false,vowelPower:0,fireSale:false,bigWords:false,freeRerolls:false,proofSheet:false,twoOfAKind:false,shortKing:false,kerning:false,fiveTimer:false,marginalia:false,mirror:false,reprint:false,repeater:false,powerTrio:false,verbose:false,verbizer:false,fightingWords:false,superStore:false,wordBinder:false, secondEdition:false, gemini:false, gildedAge:0, goldStandard:false, goldenTicket:false, deadlineExt:false, galleyProof:false, midnightPress:false};
@@ -11006,7 +11165,34 @@ $("overNewBtn").addEventListener("click",()=>{   // v0.51e: pick the desk and th
   if(CHARACTERS[G.character]) _selChar=G.character;
   _selAsc=+G.ascension||0;
   goToTitle(); startFreeFlow(null); });
-$("overSeedBtn").addEventListener("click",()=>{ if(G.mode==="daily" && !devMode()) return; newRun(G.seed, G.character, G.ascension, G.mode==="daily"?"daily":"free"); });
+/* ---- v0.52c debug menu ----------------------------------------------------
+   Four taps within 1.5 seconds inside the bottom-right 72px of the screen open it,
+   from any screen. Taps there still reach whatever is under them. */
+let _dbgTaps=[], _dbgChar="writer", _dbgAsc=0;
+function openDebugMenu(){
+  const inp=$("dbgSeed"); if(inp && !inp.value) inp.value=randomSeed();
+  const desks=$("dbgDesks");
+  if(desks) desks.innerHTML=CHAR_ORDER.filter(id=>CHARACTERS[id]).map(id=>`<button type="button" class="dbg-chip${id===_dbgChar?" on":""}" data-char="${id}">${escHtml(CHARACTERS[id].name.replace(/^The /,""))}</button>`).join("");
+  const asc=$("dbgAsc");
+  if(asc) asc.innerHTML=Array.from({length:MAX_ASC+1},(_,i)=>`<button type="button" class="dbg-chip${i===_dbgAsc?" on":""}" data-asc="${i}">A${i}</button>`).join("");
+  $("debugScreen").classList.remove("hidden"); haptic([8,30,8]);
+}
+function closeDebugMenu(){ $("debugScreen").classList.add("hidden"); }
+document.addEventListener("pointerdown",ev=>{
+  if(ev.clientX < innerWidth-72 || ev.clientY < innerHeight-72) { _dbgTaps=[]; return; }
+  const now=Date.now(); _dbgTaps=_dbgTaps.filter(t=>now-t<1500); _dbgTaps.push(now);
+  if(_dbgTaps.length>=4){ _dbgTaps=[]; openDebugMenu(); }
+}, {capture:true, passive:true});
+$("dbgDesks").addEventListener("click",ev=>{ const b=ev.target.closest("[data-char]"); if(!b) return; _dbgChar=b.dataset.char; openDebugMenu(); });
+$("dbgAsc").addEventListener("click",ev=>{ const b=ev.target.closest("[data-asc]"); if(!b) return; _dbgAsc=+b.dataset.asc; openDebugMenu(); });
+$("dbgRoll").addEventListener("click",()=>{ $("dbgSeed").value=randomSeed(); });
+$("dbgClose").addEventListener("click",closeDebugMenu);
+$("dbgStart").addEventListener("click",()=>{
+  const seed=String($("dbgSeed").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"") || randomSeed();
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.add("hidden"));
+  _debugNext=true; newRun(seed, _dbgChar, _dbgAsc, "free");
+});
+$("overSeedBtn").addEventListener("click",()=>{ if(G.mode==="daily" && !devMode()) return; _debugNext=!!G.debugRun; newRun(G.seed, G.character, G.ascension, G.mode==="daily"?"daily":"free"); });   // v0.52c: a debug replay stays debug
 $("winEndlessBtn").addEventListener("click",winContinueEndless);
 $("winFinishBtn").addEventListener("click",winFinish);
 $("winQuitBtn").addEventListener("click",winQuit);
