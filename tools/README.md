@@ -32,7 +32,7 @@ python3 tools/patches/patch_051q.py index.html letterati_v0.51q.html
 | Perk inventory | `node tools/checks/count_perks.js letterati_v0.51q.html` | lists general and character perks |
 | Balance sim | `CHAR=writer OUT=res.json node tools/sim/runner_char.js 45 regular 0 letterati_v0.51q.html 7 3` then `python3 tools/sim/summ.py` (expects `res_<name>.json`) | win rate and challenge clear rate (45 runs is about ±7%) |
 
-**Daily seed rule:** the predictor (`predictSeed`, `predShop`, `predRoll`, `anaSetPred`) is pinned to v0.5h so every player gets the same daily press. A live-play change that touches word validity, shop rolls or targets must leave those functions alone, or use separate live-only constants or rng keys. `seed_baseline.json` was recorded from v0.5h. Only re-record it (`--write`) if the daily is deliberately being re-seeded.
+**Daily seed rule:** the predictor (`predictSeed`, `predShop`, `predRoll`, `anaSetPred`) is pinned so every player gets the same daily press. It follows `WIN_LEVEL` and `CHALLENGE_LEVELS`, so changing the round structure re-seeds the daily. A live-play change that touches word validity, shop rolls or targets must leave those functions alone, or use separate live-only constants or rng keys. `seed_baseline.json` was re-recorded from v0.52a (Dec 2026), when the run went to five rounds and the daily was deliberately re-seeded; before that it came from v0.5h. Only re-record it (`--write`) if the daily is deliberately being re-seeded again.
 
 **Sim notes:**
 - `sim v2.html` at the repo root is the sim agent; `runner_char.js` loads it from the local server.

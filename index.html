@@ -1268,6 +1268,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 /* v0.5a: title screen daily block */
 .daily-card{max-width:320px;margin:10px auto 4px;padding:10px 12px;border:1px solid var(--edge,#D8C9A5);border-radius:12px;font-size:.8rem;line-height:1.45;color:var(--ink-soft);text-align:center}
 .daily-card b{color:var(--ink)}
+.daily-card .dc-next{margin-top:6px}
+.daily-card .dc-share{margin:10px auto 2px;max-width:260px;font-size:.85rem;padding:10px 14px}   /* v0.52a */
 .daily-card .dc-head{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--brass-deep,#8a6418);margin-bottom:3px}
 .daily-note{font-size:.72rem;color:var(--ink-soft);max-width:300px;margin:2px auto 0;text-align:center}
 .draft-sub{font-size:.8rem;color:var(--ink-soft);text-align:center;margin:0 auto 12px;max-width:320px;line-height:1.45}
@@ -1498,7 +1500,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <!-- ===== Game over / win ===== -->
 <div class="overlay hidden" id="bossScreen">
   <div class="sheet sheet-center boss-sheet">
-    <div class="boss-kicker" id="bossKicker">ROUND 6 · THE FINAL PROOF</div>
+    <div class="boss-kicker" id="bossKicker">ROUND 5 · THE FINAL PROOF</div>
     <div class="boss-art" id="bossArt">🖋️</div>
     <div class="boss-name" id="bossName">The Editor</div>
     <div class="boss-badge" id="bossBadge">letters struck</div>
@@ -1572,7 +1574,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
   </div>
 </div>
 
-<!-- ===== Run won (all 6 rounds) ===== -->
+<!-- ===== Run won (all rounds) ===== -->
 <div class="overlay hidden win-overlay" id="winScreen">
   <div class="win-rays" aria-hidden="true"></div>
   <div class="win-fx" id="winFx" aria-hidden="true"></div>
@@ -1705,15 +1707,15 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
   <div class="sheet sheet-center">
     <div class="over-result">How to Play</div>
     <div class="howto">
-      <p>There is one <b>daily press</b> a day, and everyone plays the same seed. Finish it and <b>free play</b> opens until midnight.</p>
+      <p>There is one <b>daily press</b> a day, and everyone plays the same seed. You get one run. When it ends, come back after midnight for the next press.</p>
       <p>Before the first round you pick <b>one free perk</b> from three. It stays with you for the whole run.</p>
       <p><b>Forge words</b> from the 7 letter slugs in your case. Longer words and rarer letters score more. Set a word and its slugs go to your discard pile, and you draw back up to 7.</p>
       <p>Beat each round's <b>target</b> within your <b>words</b> (4 a round). Run out short and you go into <b>overtime</b>: each extra word costs a heart (you have three), and you keep your score and hand until the target falls or your hearts run out.</p>
       <p>Stuck with junk? Drag those letters onto the red <b>Discard</b> button (it stretches to hold them), then tap it to swap them for fresh tiles. Each discard takes up to 3 letters, and you get 3 discards a round. Tap a letter in the bin to take it back.</p>
       <p>Made a placement you didn't mean? Tap <b>Undo</b> to step back one move at a time, up until you set a word or discard.</p>
       <p>Each round has a <b>side job</b> under the score bar. Do it and it pays extra coins when you clear the round. Skip it and nothing happens.</p>
-      <p>Clear a round to earn coins for the <b>print shop</b>: new letters, gilding, perks and more. Beat all <b>6 rounds</b> to win the press and claim the rank of <b>Letterati</b>, then push your luck in <b>endless</b> if you dare.</p>
-      <p>At rounds <b>2, 4 and 5</b> you can take an optional <b>challenge</b>: a tougher round in exchange for a reward you pick up front. Clear it to claim the reward. Miss it and you drop into normal overtime.</p>
+      <p>Clear a round to earn coins for the <b>print shop</b>: new letters, gilding, perks and more. Beat all <b>5 rounds</b> to win the press and claim the rank of <b>Letterati</b>, then push your luck in <b>endless</b> if you dare.</p>
+      <p>At rounds <b>2, 3 and 4</b> you can take an optional <b>challenge</b>: a tougher round in exchange for a reward you pick up front. Clear it to claim the reward. Miss it and you drop into normal overtime.</p>
     </div>
     <div style="font-size:.7rem;color:var(--ink-soft);margin-top:14px;line-height:1.45">Definitions sourced from <b>Wiktionary</b> (CC BY-SA 4.0), served by FreeDictionaryAPI.com.</div>
     <button class="menu-btn" id="howtoCloseBtn" style="margin-top:18px">Got it</button>
@@ -1745,7 +1747,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <script src="letterati-dictionary.js"></script>
 <script src="letterati-verbs.js"></script>
 <script src="letterati-common.js"></script>
-<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.51t",inferQuitOnPagehide:false};</script>
+<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52a",inferQuitOnPagehide:false};</script>
 <script>
 /* ============================================================
    pbs-telemetry.js: PBS Games shared telemetry module (v1.1)
@@ -2213,7 +2215,7 @@ const TWO_LETTER_DROPPED = [];
 /* ============================================================
    Config / tunables
    ============================================================ */
-const VERSION = "0.51t";
+const VERSION = "0.52a";
 /* v0.51a analytics: PGames event stream (PBS Games Analytics Approach v1).
    Each call is one push onto the telemetry queue inside try/catch. The network
    runs on the module's own timer, so nothing here can slow scoring or throw into
@@ -2239,7 +2241,7 @@ function tlPerks(){   // owned perks as a short list of names, for run summaries
     return out;
   }catch(e){ return []; }
 }
-const WIN_LEVEL = 6;    // v0.5a: clear this round to WIN (rank "Letterati"); afterwards, optional endless mode. Was 10.
+const WIN_LEVEL = 5;    // v0.52a: clear this round to WIN (rank "Letterati"); afterwards, optional endless mode. Was 6 (v0.5a), 10 before that.
 /* v0.5a: the run is six rounds, not ten, so a daily fits in one sitting.
    eqLevel() maps a live round onto the old ten-round curve, so targets, shop
    inflation and word cash keep their shape, only compressed: round 1 is old
@@ -2260,9 +2262,9 @@ const BOSS_TARGET_SCALE = 0.85;   // v491a: the boss modifier IS the round-10 pr
    round in exchange for a reward they pick up front. Take it or play standard.
    Failing a challenge just drops to normal overtime; clearing grants the reward.
    Everything here rolls off the seeded stream so the daily stays replay-valid. */
-const CHALLENGE_LEVELS = new Set([2,4,5]);   // v0.5a: six-round run
-const ASC_CHALLENGE_LEVEL = 3;   // A1 Challenger adds round 3 (v0.5a: was round 9), live game only
-const ASC_MANDATORY_LEVEL = 5;   // v0.5a: and the round 5 challenge can no longer be skipped
+const CHALLENGE_LEVELS = new Set([2,3,4]);   // v0.52a: five-round run, a challenge on every round between the opener and the boss (was 2,4,5)
+const ASC_CHALLENGE_LEVEL = 3;   // v0.52a: round 3 already has a challenge, so A1 no longer adds one
+const ASC_MANDATORY_LEVEL = 4;   // v0.52a: A1 Challenger makes the round 4 challenge mandatory (was round 5)
 /* Never fold this into CHALLENGE_LEVELS: predictSeed reads that constant, so
    widening it would change every validated daily seed. */
 function challengeLevelActive(lvl){
@@ -2394,7 +2396,10 @@ function rewardTrioFor(level,type){
    difficulty markers; the amount is $6 + $6 per round, x0.8 / x1 / x1.25. */
 function challengeCashFor(level,key){
   const mult = key==="cash20" ? 1.25 : key==="cash15" ? 1 : 0.8;
-  return Math.round((6+6*(+level||1))*mult);
+  // v0.52a: read the round on the six-round scale this was tuned for, so a five-round
+  // run pays the same cash at the same point in the curve (round 4 here is old round 4.75).
+  const L6 = 1 + ((+level||1)-1)*5/(WIN_LEVEL-1);
+  return Math.round((6+6*L6)*mult);
 }
 // the free gilded letter the "upgrade" reward grants, seeded per level
 /* v0.51d: the "upgrade" reward rolls a variant per round (its own seed key, so
@@ -2591,7 +2596,7 @@ CHARACTERS.shortking = {
   boon:"2, 3 and 4 letter words score ×2.5, ×3 and ×2. Five words a round.",
   bane:"No word longer than 5 letters. A 2-letter word played again this run scores ×0.6, then ×0.3.",
   targetMult:1.0, hearts:3, maxWordLen:5, handsDelta:1, discardsDelta:0, handSizeDelta:0,
-  scoreCurve:[1/1.15, 1/1.15, 1/1.15, 1/1.15, 1/1.1, 1],   // v0.51t: was targetCurve 1.15 x4, 1.1, 1.0 (v0.51i)
+  scoreCurve:[1/1.15, 1/1.15, 1/1.15, 1/1.1125, 1],   // v0.52a: the six-round curve resampled at five points   // v0.51t: was targetCurve 1.15 x4, 1.1, 1.0 (v0.51i)
   shortTiers:{2:2.5,3:3,4:2}   // v0.51i: 2-letter was x3.5
 };
 CHARACTERS.scholar = {
@@ -2740,8 +2745,8 @@ function mysteryPerRound(){ return !!(G.perks && G.perks.smokingGun); }
 const ASC_TARGET_STEP = 0.05;   // v4910a: ten rungs at 5% lands A10 at +50%, the old A5 ceiling
 const MAX_ASC = 10;  // v0.5e: A10 is back as a targets-only rung (v0.5d removed Foul Case and shifted the rest down)
 const ASCENSIONS = [
-  { n:1,  name:"Challenger",     badge:"challenges 2 to 5",
-    desc:"A challenge is offered on every round from 2 to 5, and the round 5 challenge cannot be skipped." },
+  { n:1,  name:"Challenger",     badge:"round 4 challenge forced",
+    desc:"The round 4 challenge cannot be skipped." },   // v0.52a
   { n:2,  name:"Tight Purse",    badge:"costs +20%",
     desc:"Shop prices rise 20 percent." },
   { n:3,  name:"Short Staffed",  badge:"1 fewer discard",
@@ -2854,7 +2859,7 @@ function dailyStatus(){
   if(d.status==="started"){ const s=savedRunMeta(); if(!(s && s.mode==="daily" && s.dailyDate===d.date)) return "done"; }
   return d.status||"none";
 }
-function freePlayUnlocked(){ return devMode() || dailyStatus()==="done"; }
+function freePlayUnlocked(){ return devMode(); }   // v0.52a: one run a day; free play is a dev tool now
 const _dailySeedCache={};
 function dailySeedFor(dateKey){
   if(_dailySeedCache[dateKey]) return _dailySeedCache[dateKey];
@@ -2879,7 +2884,24 @@ function markDailyDone(){
   const d=loadDaily();
   if(d.date && d.date!==G.dailyDate && d.date>G.dailyDate) return;   // a newer day already started; leave it alone
   saveDaily({date:G.dailyDate, seed:G.seed, status:"done", character:G.character, ascension:+G.ascension||0,
-    result:G.stats.ending||G.stats.result, runScore:G.runScore||0, finalRound:G.level, wonRun:!!G.wonRun});
+    result:G.stats.ending||G.stats.result, runScore:G.runScore||0, finalRound:G.level, wonRun:!!G.wonRun,
+    bestWord:G.runBestWord||"", bestScore:Math.round(G.runBestScore||0)});   // v0.52a: best word for the recap and share card
+}
+/* v0.52a: a run saved under another round count (the six-round build) cannot carry on.
+   Close it out: if it was today's daily, today counts as played with what it reached.
+   Outside dev mode a saved free play run is closed too, since free play is gone. */
+function closeOutStaleSave(){
+  let d; try{ d=JSON.parse(localStorage.getItem(SAVE_KEY)); }catch(e){ return; }
+  if(!d || d.v!==SAVE_VERSION) return;
+  const stale = (d.runRounds!==WIN_LEVEL) || (d.mode!=="daily" && !devMode());
+  if(!stale) return;
+  if(d.mode==="daily" && d.dailyDate===localDateKey()){
+    saveDaily({date:d.dailyDate, seed:d.seed, status:"done", character:d.character||"writer", ascension:+d.ascension||0,
+      result:"closed", runScore:d.runScore||0, finalRound:d.level||1, wonRun:!!d.wonRun,
+      bestWord:d.runBestWord||"", bestScore:Math.round(d.runBestScore||0)});
+  }
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  return true;
 }
 function tutorialDone(){ try{ return localStorage.getItem(TUTORIAL_KEY)==="1"; }catch(e){ return true; } }
 function markTutorialDone(){ try{ localStorage.setItem(TUTORIAL_KEY,"1"); }catch(e){} }
@@ -2899,19 +2921,25 @@ function fmtUntilMidnight(){
 function renderDailyCard(){
   const card=$("dailyCard"), play=$("playBtn"), note=$("dailyNote"), free=$("freePlayBtn"), seedF=$("seedField"), cont=$("continueBtn");
   if(!card||!play) return;
+  if(closeOutStaleSave() && cont) cont.classList.add("hidden");   // v0.52a
   const today=localDateKey(), st=dailyStatus(), d=loadDaily(), sv=savedRunMeta();
   const savedDailyToday = !!(sv && sv.mode==="daily" && sv.dailyDate===today);
   let html=`<div class="dc-head">Today's press · ${escHtml(prettyDate(today))}</div>`;
   if(st==="done"){
     const who=(CHARACTERS[d.character]||CHARACTERS.writer).name.replace(/^The /,"");
     const res = d.wonRun ? "Cleared all "+WIN_LEVEL+" rounds" : ("Reached round "+(d.finalRound||1));
-    html+=`${res} · <b>${(d.runScore||0).toLocaleString()}</b> pts<br>${escHtml(who)} · A${+d.ascension||0}<br>Next press in <b>${fmtUntilMidnight()}</b>. Free play is open.`;
+    // v0.52a: the day is spent. Recap, countdown, share card.
+    const bw = d.bestWord ? `<br>Best word <b>${escHtml(d.bestWord)}</b> · ${(+d.bestScore||0).toLocaleString()}` : "";
+    html+=`${res} · <b>${(d.runScore||0).toLocaleString()}</b> pts<br>${escHtml(who)} · A${+d.ascension||0}${bw}`
+      + `<div class="dc-next">Next press in <b id="dcCountdown">${fmtUntilMidnight()}</b></div>`
+      + `<button class="menu-btn dc-share" id="dcShareBtn" type="button">Share today's result</button>`;
   } else if(st==="started"){
     html+= "Your run is on the press. Pick it up where you left off.";
   } else {
     html+=`${WIN_LEVEL} rounds, one try. Everyone plays the same seed today.`;
   }
   card.innerHTML=html;
+  { const sb=$("dcShareBtn"); if(sb) sb.addEventListener("click", shareDailyCard); }   // v0.52a
   // main button
   const canStart = devMode() || st==="none";
   play.classList.toggle("hidden", !canStart || savedDailyToday);
@@ -2922,6 +2950,7 @@ function renderDailyCard(){
   const willEnd = canStart && sv && !savedDailyToday;
   note.classList.toggle("hidden", !willEnd);
   if(willEnd) note.textContent = "Starting today's press ends your saved "+(sv.mode==="daily"?"daily":"free play")+" run.";
+  startDailyCountdown();   // v0.52a
   const fp=freePlayUnlocked();
   free.classList.toggle("hidden", !fp);
   seedF.classList.toggle("hidden", !fp);
@@ -2931,8 +2960,78 @@ function startDailyFlow(){
   const go=()=>openCharSelect(dailySeedFor(localDateKey()), "daily");
   if(!tutorialDone() && !devMode()) tutorialRun(go); else go();
 }
+/* v0.52a: keep the title countdown live while the title is up. */
+let _dcTimer=null;
+function startDailyCountdown(){
+  if(_dcTimer) return;
+  _dcTimer=setInterval(()=>{
+    const el=$("dcCountdown"), ts=$("titleScreen");
+    if(!el || !ts || ts.classList.contains("hidden")) return;
+    if(dailyStatus()!=="done"){ renderDailyCard(); return; }   // midnight passed: a new press is open
+    el.textContent=fmtUntilMidnight();
+  }, 20000);
+}
+/* ---- v0.52a share card -------------------------------------------------
+   A rendered picture of today's result: desk, rounds, run score and the single best
+   word (one word only, so friends who have not played yet see little of the letters).
+   Sent through the phone's share sheet when it can take files, downloaded otherwise. */
+function shareCardRoundRect(x,ctx,l,t,w,h,r){ ctx.beginPath(); ctx.moveTo(l+r,t); ctx.arcTo(l+w,t,l+w,t+h,r); ctx.arcTo(l+w,t+h,l,t+h,r); ctx.arcTo(l,t+h,l,t,r); ctx.arcTo(l,t,l+w,t,r); ctx.closePath(); }
+function drawShareCard(d){
+  const W=1080, H=1080, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const x=cv.getContext("2d");
+  const INK="#23202E", SOFT="#6A6478", PAGE="#E7DCC4", PAPER="#FBF6EA", TILE="#F6EFDD", EDGE="#D8C8A4", BRASS="#8A6418", MOSS="#3C6E63";
+  const SERIF='"Fraunces", Georgia, "Times New Roman", serif', UI='"Helvetica Neue", Arial, sans-serif';
+  x.fillStyle=PAGE; x.fillRect(0,0,W,H);
+  x.fillStyle=PAPER; shareCardRoundRect(0,x,60,60,W-120,H-120,48); x.fill();
+  x.strokeStyle=EDGE; x.lineWidth=4; x.stroke();
+  x.textAlign="center"; x.textBaseline="alphabetic";
+  x.fillStyle=INK; x.font=`700 104px ${SERIF}`; x.fillText("Letterati", W/2, 220);
+  x.fillStyle=BRASS; x.font=`800 30px ${UI}`;
+  const dateTxt=("Daily press · "+prettyDate(d.date||localDateKey())).toUpperCase();
+  x.fillText(dateTxt.split("").join(String.fromCharCode(8202)), W/2, 284);
+  const who=(CHARACTERS[d.character]||CHARACTERS.writer).name.replace(/^The /,"");
+  const res = d.wonRun ? ("Cleared all "+WIN_LEVEL+" rounds") : ("Reached round "+(d.finalRound||1)+" of "+WIN_LEVEL);
+  x.fillStyle=d.wonRun?MOSS:SOFT; x.font=`700 44px ${UI}`; x.fillText(res, W/2, 380);
+  x.fillStyle=SOFT; x.font=`500 36px ${UI}`; x.fillText(who+" · A"+(+d.ascension||0), W/2, 436);
+  x.fillStyle=INK; x.font=`700 150px ${SERIF}`; x.fillText((d.runScore||0).toLocaleString(), W/2, 610);
+  x.fillStyle=SOFT; x.font=`700 30px ${UI}`; x.fillText("POINTS", W/2, 656);
+  const word=String(d.bestWord||"").replace(/[^A-Z]/gi,"").toUpperCase().slice(0,12);
+  if(word){
+    x.fillStyle=BRASS; x.font=`800 28px ${UI}`; x.fillText("BEST WORD", W/2, 724);
+    const n=word.length, gap=10, maxW=W-200, tw=Math.min(96, Math.floor((maxW-gap*(n-1))/n)), th=Math.round(tw*1.15);
+    let left=(W-(tw*n+gap*(n-1)))/2; const top=752;
+    for(const ch of word){
+      x.fillStyle=TILE; shareCardRoundRect(0,x,left,top,tw,th,Math.round(tw*0.16)); x.fill();
+      x.strokeStyle=EDGE; x.lineWidth=3; x.stroke();
+      x.fillStyle=INK; x.font=`700 ${Math.round(tw*0.62)}px ${SERIF}`; x.textBaseline="middle"; x.fillText(ch, left+tw/2, top+th/2+2); x.textBaseline="alphabetic";
+      left+=tw+gap;
+    }
+    x.fillStyle=INK; x.font=`700 40px ${UI}`; x.fillText((+d.bestScore||0).toLocaleString()+" pts", W/2, top+th+58);
+  }
+  x.fillStyle=SOFT; x.font=`500 28px ${UI}`; x.fillText("lewsk55.github.io/Letterati", W/2, H-86);
+  return cv;
+}
+async function shareDailyCard(){
+  const d=loadDaily(); if(!d || d.status!=="done"){ toast("Finish today's press first"); return; }
+  try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const cv=drawShareCard(d);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  if(!blob){ toast("Could not make the card"); return; }
+  const name="letterati-"+(d.date||localDateKey())+".png";
+  let file=null; try{ file=new File([blob], name, {type:"image/png"}); }catch(e){}
+  try{
+    if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+      await navigator.share({files:[file], title:"Letterati", text:"Today's Letterati press. lewsk55.github.io/Letterati"});
+      return;
+    }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  const url=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  toast("Card saved");
+}
 function startFreeFlow(seed){
-  if(!freePlayUnlocked()){ toast("Free play opens after today's press"); return; }
+  if(!freePlayUnlocked()){ toast("One run a day. Come back after midnight"); return; }
   openCharSelect(seed||null, "free");
 }
 /* v0.5c: Short King lost its 5-letter tier. Five letters is the most common word
@@ -2995,12 +3094,11 @@ function targetFor(level){
    No rank before round 2; round 6 ("Letterati") is the win. Listed on the
    level summary screen before the print shop, with the rank just earned marked. */
 const RANK_MIN_LEVEL = 2;   // v0.5a: six-round ladder
-const VICTORY_RANKS = [
+const VICTORY_RANKS = [   // v0.52a: five-round ladder (Fantastic retired)
   {level:2,  name:"Nice"},
   {level:3,  name:"Great"},
-  {level:4,  name:"Fantastic"},
-  {level:5,  name:"Stellar"},
-  {level:6,  name:"Letterati"}
+  {level:4,  name:"Stellar"},
+  {level:5,  name:"Letterati"}
 ];
 // Rank name earned by clearing a given round (or "" below the rank floor).
 function rankFor(level){
@@ -3024,7 +3122,7 @@ function houseLetterFor(level){
 }
 function challengeTypeFor(level){
   const rng=makeRng("challenge:"+level);
-  const pool=CHALLENGE_ORDER.filter(t=>!(CHALLENGE_EARLY_ONLY.has(t) && level>4));   // v0.5a: rounds 2 and 4 are the early pair
+  const pool=CHALLENGE_ORDER.filter(t=>!(CHALLENGE_EARLY_ONLY.has(t) && level>3));   // v0.52a: rounds 2 and 3 are the early pair
   return pool[Math.floor(rng()*pool.length)];
 }
 function liveChallengeTypeFor(level){
@@ -3032,7 +3130,7 @@ function liveChallengeTypeFor(level){
   const capped = wordCap() && wordCap()<99;   // Short King
   if(!capped || (t!=="longform" && t!=="reprints")) return t;   // v0.51k: reprints out for him too
   const rng=makeRng("challenge-sk:"+level);
-  const pool=CHALLENGE_ORDER.filter(x=>x!=="longform" && x!=="reprints" && !(CHALLENGE_EARLY_ONLY.has(x) && level>4));
+  const pool=CHALLENGE_ORDER.filter(x=>x!=="longform" && x!=="reprints" && !(CHALLENGE_EARLY_ONLY.has(x) && level>3));   // v0.52a
   return pool[Math.floor(rng()*pool.length)];
 }
 // The N most-used letters in the current deck (letter cards only). Ties broken
@@ -3574,7 +3672,7 @@ function predLevel(P,seed,opts){
 // Same seeded pick the live game uses (challengeTypeFor), but with an explicit seed.
 function predChallengeType(seed,level){
   const rng=mulberry32(xfnv1a(String(seed)+"::challenge:"+level));
-  const pool=CHALLENGE_ORDER.filter(t=>!(CHALLENGE_EARLY_ONLY.has(t) && level>4));   // v0.5a: rounds 2 and 4 are the early pair
+  const pool=CHALLENGE_ORDER.filter(t=>!(CHALLENGE_EARLY_ONLY.has(t) && level>3));   // v0.52a: rounds 2 and 3 are the early pair
   return pool[Math.floor(rng()*pool.length)];
 }
 function predHouseLetter(seed,level,deck){
@@ -8507,7 +8605,7 @@ function takeChallenge(){
   startLevel();
 }
 function skipChallenge(){
-  if(challengeMandatory(G.level)) return;   // A1 Challenger: the round 5 challenge cannot be skipped
+  if(challengeMandatory(G.level)) return;   // A1 Challenger: the round 4 challenge cannot be skipped (v0.52a)
   TL.g("challenge",{ phase:"skipped", round:G.level, type:(G.challengePending&&G.challengePending.type)||null });
   G.challenge=null; G.challengePending=null;
   $("challengeScreen").classList.add("hidden");
@@ -9236,7 +9334,7 @@ function statInit(seed){
     runId:(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():("run-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)),
     startedAt:new Date().toISOString(), words:[], shops:[], rounds:[], challenges:[], bossLog:null, result:null,
     mode:G.mode||"free", dailyDate:G.dailyDate||null, dev:!!G.dev, mystery:[], draft:null,
-    finalRound:1, finalDeck:null, runMs:0, runScore:0, bestWord:"", bestScore:0 };
+    finalRound:1, finalDeck:null, runMs:0, runScore:0, bestWord:"", bestScore:0, runRounds:WIN_LEVEL };   // v0.52a: runRounds splits 5- from 6-round runs
   G._curShop=null;
 }
 function statWord(word, score, len){
@@ -10364,7 +10462,7 @@ function save(){
     tickFlush();
     const ids=a=>a.map(c=>c.id);
     const data={
-      v:SAVE_VERSION, phase, seed:G.seed, level:G.level, hearts:G.hearts, coins:G.coins, handSize:G.handSize,
+      v:SAVE_VERSION, runRounds:WIN_LEVEL, phase, seed:G.seed, level:G.level, hearts:G.hearts, coins:G.coins, handSize:G.handSize,
       character:G.character||"writer", ascension:+G.ascension||0, ascLadder:2, proofStage:+G.proofStage||0,
       mode:G.mode||"free", dailyDate:G.dailyDate||null, dev:!!G.dev, pendingFreeGild:+G.pendingFreeGild||0,
       sideJob:G.sideJob||null, lastSideJobKey:G.lastSideJobKey||null, roundStartMs:G._roundStartMs||0,
