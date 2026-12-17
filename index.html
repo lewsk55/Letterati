@@ -1747,7 +1747,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <script src="letterati-dictionary.js"></script>
 <script src="letterati-verbs.js"></script>
 <script src="letterati-common.js"></script>
-<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52a",inferQuitOnPagehide:false};</script>
+<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52b",inferQuitOnPagehide:false};</script>
 <script>
 /* ============================================================
    pbs-telemetry.js: PBS Games shared telemetry module (v1.1)
@@ -2215,7 +2215,7 @@ const TWO_LETTER_DROPPED = [];
 /* ============================================================
    Config / tunables
    ============================================================ */
-const VERSION = "0.52a";
+const VERSION = "0.52b";
 /* v0.51a analytics: PGames event stream (PBS Games Analytics Approach v1).
    Each call is one push onto the telemetry queue inside try/catch. The network
    runs on the module's own timer, so nothing here can slow scoring or throw into
@@ -3062,8 +3062,8 @@ function lenMult(n){ return n<=3?1 : n===4?1.5 : (n-3); }   // 5→2,6→3,7→4
 // is a deliberate floor-raise that helps weaker seeds. Set to 1 to disable.
 const TARGET_SCALE = 1.04;
 const GOAL_SCALE = 1.656*1.10*0.80;   // v0.5g: -20% across the board  // v3d +15%, v41a +20%, v48g +20% more (1.15*1.20*1.20) point goal across every level; v0.5e +10% more (v0.5d tried +25%, too steep)
-const ENDLESS_WALL_BASE = 1.25;   // v0.51e: was 1.5   // v492d: post-win escalation starts here...
-const ENDLESS_WALL_STEP = 0.15;   // v0.51e: was 0.25  // ...and each endless round multiplies by 0.25 more than the last
+const ENDLESS_WALL_BASE = 1.10;   // v0.52b: was 1.25 (v0.51e), 1.5 before   // post-win escalation starts here...
+const ENDLESS_WALL_STEP = 0.04;   // v0.52b: was 0.15 (v0.51e), 0.25 before  // ...and each endless round multiplies by this much more than the last
 /* v0.5a tuning knob. Five shops build a smaller engine than nine: on its own the
    compressed curve halved the headless sim's skilled-bot win rate against v4915b
    (18% to 9%, 400 runs each, generalist bot, challenges off). The free opening
@@ -3081,8 +3081,8 @@ function targetFor(level){
   const m = eqLevel(Math.min(level, WIN_LEVEL));   // v0.5a: the old ten-round curve, sampled at six points
   let t = (20 + 8*(m-1)) * Math.pow(1.28, m-1) * TARGET_SCALE * GOAL_SCALE * targetTaper(level);
   if(level > WIN_LEVEL){
-    // Endless walls up super-exponentially, Balatro-style: R11 ×1.75, R12 a further
-    // ×2.0, R13 ×2.25 and so on, compounding. Every engine dies eventually; the
+    // Endless walls up super-exponentially: v0.52b the first endless round is ×1.14,
+    // then ×1.18, ×1.22 and so on, compounding. Every engine dies eventually; the
     // question the mode asks is how far yours carries you.
     for(let k=WIN_LEVEL+1; k<=level; k++) t *= (ENDLESS_WALL_BASE + ENDLESS_WALL_STEP*(k-WIN_LEVEL));
   }
