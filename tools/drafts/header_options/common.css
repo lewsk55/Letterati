@@ -1,0 +1,4 @@
+/* shared reset of the current orange band */
+#hud,:root[data-theme="dark"] #hud{backdrop-filter:none !important;border-radius:0 !important}
+#chalBanner .cb-desc{opacity:1}
+#hud #sideJob,#sideJob{border-radius:12px}

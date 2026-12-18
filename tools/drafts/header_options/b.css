@@ -1,0 +1,21 @@
+/* B. Ink band: compact deep navy band, white type, tangerine only on coin, hearts and bar fill. */
+#hud{background:#1C2440 !important;border-bottom:0 !important;border-radius:0 0 18px 18px !important;box-shadow:0 3px 0 var(--pb-band) !important}
+:root[data-theme="dark"] #hud{background:#262D42 !important;box-shadow:0 3px 0 #090B11 !important}
+#hud, #hud *{color:#FFFFFF}
+#hud .lvl-word{color:rgba(255,255,255,.7)}
+#hud .coins,#hud .coins *{color:#FF9A5C !important}
+#hud .hearts,#hud .hearts *{color:#FF9A5C !important}
+#hud .score-now{font-size:1.6rem;font-weight:800}
+#hud .target,#hud .target *{color:rgba(255,255,255,.75)}
+#hud .target b{color:#fff}
+#hud .bar{height:10px !important;background:rgba(255,255,255,.16) !important;box-shadow:none !important;border-radius:999px}
+#hud #barFill{background:#FF8A4C !important;border-radius:999px}
+#chalBanner .cb-tag{background:#E0443A !important;color:#fff !important}
+#chalBanner .cb-name{color:#fff !important}
+#chalBanner .cb-reward{color:#6FE0D2 !important}
+#chalBanner .cb-desc{color:rgba(255,255,255,.78) !important}
+#hud #sideJob,#sideJob{background:rgba(255,255,255,.08) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22) !important}
+#hud #sideJob *{color:#fff !important}
+#hud #sideJob .sj-tag{background:#13807A !important}
+#hud #sideJob .sj-pay{color:#FF9A5C !important}
+#hud .pause-fab{background:#fff !important;color:#1C2440 !important;border-color:#fff !important;box-shadow:none !important}

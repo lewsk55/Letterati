@@ -1,0 +1,21 @@
+/* D. Scorecard: no band. Status row and score become two outlined cards with hard shadows. */
+#hud,:root[data-theme="dark"] #hud{background:var(--page) !important;border-bottom:0 !important;box-shadow:none !important;padding-left:12px !important;padding-right:12px !important}
+#hud, #hud *{color:var(--ink)}
+#hud .hud-row{background:var(--pb-surface);box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-shadow);border-radius:12px;padding:7px 12px 7px 52px;margin-bottom:8px}
+#hud .pause-fab{top:calc(env(safe-area-inset-top,0px) + 12px) !important;left:18px !important;width:34px !important;height:34px !important;box-shadow:none !important}
+#hud .progress-wrap{background:var(--pb-surface);box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-band);border-radius:12px;padding:8px 12px 10px;margin-top:0 !important}
+#hud .progress-meta{padding-left:0 !important}
+#hud .lvl-word{color:var(--ink-soft)}
+#hud .coins,#hud .coins *{color:var(--pb-band) !important}
+#hud .hearts,#hud .hearts *{color:var(--oxblood) !important}
+#hud .score-now{font-size:1.6rem;font-weight:800}
+#hud .target,#hud .target *{color:var(--ink-soft)}
+#hud .target b{color:var(--ink)}
+#hud .bar{height:12px !important;background:var(--pb-surface2) !important;box-shadow:inset 0 0 0 2px var(--pb-line) !important;border-radius:999px}
+#hud #barFill{background:var(--pb-band) !important;border-radius:999px}
+#chalBanner .cb-tag{background:var(--oxblood) !important;color:#fff !important}
+#chalBanner .cb-reward{color:var(--pb-teal) !important}
+#chalBanner .cb-desc{color:var(--ink-soft) !important}
+#hud #sideJob,#sideJob{background:var(--pb-surface2) !important;box-shadow:none !important;border-radius:10px}
+#hud #sideJob .sj-tag{background:var(--pb-teal) !important;color:#fff !important}
+#hud #sideJob .sj-pay{color:var(--pb-band) !important}
