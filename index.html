@@ -1976,7 +1976,7 @@ html{font-size:17.5px}   /* was the browser default 16px: every rem-sized text g
 <script src="letterati-dictionary.js"></script>
 <script src="letterati-verbs.js"></script>
 <script src="letterati-common.js"></script>
-<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52e",inferQuitOnPagehide:false};</script>
+<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52f",inferQuitOnPagehide:false};</script>
 <script>
 /* ============================================================
    pbs-telemetry.js: PBS Games shared telemetry module (v1.1)
@@ -2444,7 +2444,7 @@ const TWO_LETTER_DROPPED = [];
 /* ============================================================
    Config / tunables
    ============================================================ */
-const VERSION = "0.52e";
+const VERSION = "0.52f";
 /* v0.51a analytics: PGames event stream (PBS Games Analytics Approach v1).
    Each call is one push onto the telemetry queue inside try/catch. The network
    runs on the module's own timer, so nothing here can slow scoring or throw into
@@ -2786,7 +2786,7 @@ const HANDS_PER_LEVEL = 4;     // "turns", words you may set
 const DISCARDS_PER_LEVEL = 3;   // v0.5f: was 4. Every desk loses one; deltas and A3 still apply on top
 const DISCARD_MAX_TILES = 3;    // v0.5f: one discard sends at most 3 slugs, so digging for gilded letters costs more
 const PRICE_MULTIPLIER = 1.22; // per-round shop inflation (GGW used ~1.46)
-const SHOP_PRICE_SCALE = 0.8;  // v3a: 20% cheaper across the board (stacks on the base 35% off)
+const SHOP_PRICE_SCALE = 1.04;  // v0.52f: x1.3 (was 0.8) so early shops force choices; v3a set 0.8  // v3a: 20% cheaper across the board (stacks on the base 35% off)
 const MAX_HEARTS = 3;
 const COIN_CAP = 12;
 
@@ -3292,7 +3292,7 @@ function lenMult(n){ return n<=3?1 : n===4?1.5 : (n-3); }   // 5→2,6→3,7→4
 // compresses variance, so matching the MEAN over-hardens casual play. ×1.04 holds the
 // casual win rate at its pre-bump level (skilled ~96%, casual ~14%), the small remainder
 // is a deliberate floor-raise that helps weaker seeds. Set to 1 to disable.
-const TARGET_SCALE = 1.04;
+const TARGET_SCALE = 0.936;  // v0.52f: x0.9 (was 1.04) to offset the pricier shop
 const GOAL_SCALE = 1.656*1.10*0.80;   // v0.5g: -20% across the board  // v3d +15%, v41a +20%, v48g +20% more (1.15*1.20*1.20) point goal across every level; v0.5e +10% more (v0.5d tried +25%, too steep)
 const ENDLESS_WALL_BASE = 1.10;   // v0.52b: was 1.25 (v0.51e), 1.5 before   // post-win escalation starts here...
 const ENDLESS_WALL_STEP = 0.04;   // v0.52b: was 0.15 (v0.51e), 0.25 before  // ...and each endless round multiplies by this much more than the last
