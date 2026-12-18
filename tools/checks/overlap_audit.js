@@ -1,10 +1,10 @@
 // Overlap and clipping audit: opens every major screen at three phone sizes and
 // reports sibling elements that overlap, text that is clipped, elements that stick out
 // past the screen edge, and screens whose bottom buttons can't be reached by scrolling.
-// usage: node tools/checks/overlap_audit.js <game.html> [light|dark]   (server on :8765)
+// usage: node tools/checks/overlap_audit.js <game.html> [light|dark] [paper|card]   (server on :8765)
 // Exit code 1 if anything is found. Added v0.52d.
 const { chromium } = require('playwright');
-const file=process.argv[2]||'index.html', mode=process.argv[3]||'light';
+const file=process.argv[2]||'index.html', mode=process.argv[3]||'light', hud=process.argv[4]||'paper';
 const SCREENS={
   title:()=>{ renderDailyCard(); renderLeaderboard(); },
   desk:()=>{ startDailyFlow(); },
@@ -32,7 +32,7 @@ const SCREENS={
       const p=await (await b.newContext({viewport:{width:vp.width,height:vp.height},hasTouch:true,isMobile:true})).newPage();
       p.on('pageerror',e=>errs.push(vp.n+' '+name+': '+e.message));
       await p.route(/dictionaryapi|wiktionary|wikipedia/, r=>r.abort());
-      await p.addInitScript(m=>{ try{ localStorage.setItem('letterati_theme', m); localStorage.setItem('letterati_tutorial_done','1'); }catch(e){} }, mode);
+      await p.addInitScript(([m,h])=>{ try{ localStorage.setItem('letterati_theme', m); localStorage.setItem('letterati_hud', h); localStorage.setItem('letterati_tutorial_done','1'); }catch(e){} }, [mode,hud]);
       await p.goto('http://localhost:8765/'+file+'?dev=1'); await p.waitForTimeout(900);
       await p.evaluate(`window.hideAll=()=>document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden'));`);
       try{ await p.evaluate(`(${fn.toString()})()`); }catch(e){ report.push({vp:vp.n,screen:name,kind:'setup',detail:e.message.slice(0,140)}); await p.close(); continue; }
@@ -79,6 +79,6 @@ const SCREENS={
   }
   await b.close();
   const bad=report.filter(r=>r.kind!=='below-fold');
-  console.log(JSON.stringify({mode, issues:bad.length, belowFold:report.length-bad.length, errors:errs, report},null,1));
+  console.log(JSON.stringify({mode, hud, issues:bad.length, belowFold:report.length-bad.length, errors:errs, report},null,1));
   process.exit(bad.length||errs.length?1:0);
 })();

@@ -30,7 +30,7 @@ python3 tools/patches/patch_051q.py index.html letterati_v0.51q.html
 | Daily seeds unchanged | `node tools/checks/seeds_check.js letterati_v0.51q.html` | `30/30 dates identical` |
 | Play screen layout | `node tools/checks/layout_check.js letterati_v0.51q.html` | exit 0: no scroll, bank at most 2 rows, canvas in bounds, 0 moves while tapping |
 | Perk inventory | `node tools/checks/count_perks.js letterati_v0.51q.html` | lists general and character perks |
-| Overlaps and clipping (v0.52d) | `node tools/checks/overlap_audit.js letterati_vX.html light` (and `dark`) | every major screen at SE, iPhone 15 and Max sizes; flags overlapping siblings, clipped text, off-screen elements, unreachable buttons. Known intentional hits: multiplier badges and chain marks on tiles, the tile value on two-digit tiles, the round-menu button box over the header's empty left cell |
+| Overlaps and clipping (v0.52d) | `node tools/checks/overlap_audit.js letterati_vX.html light paper` (run `light`/`dark` x `paper`/`card`; the header style arg is v0.52e+) | every major screen at SE, iPhone 15 and Max sizes; flags overlapping siblings, clipped text, off-screen elements, unreachable buttons. Known intentional hits: multiplier badges and chain marks on tiles, the tile value on two-digit tiles, the round-menu button box over the header's empty left cell (and, in Paper on SE, over the empty left edge of the score block) |
 | Balance sim | `CHAR=writer OUT=res.json node tools/sim/runner_char.js 45 regular 0 letterati_v0.51q.html 7 3` then `python3 tools/sim/summ.py` (expects `res_<name>.json`) | win rate and challenge clear rate (45 runs is about ±7%) |
 
 **Daily seed rule:** the predictor (`predictSeed`, `predShop`, `predRoll`, `anaSetPred`) is pinned so every player gets the same daily press. It follows `WIN_LEVEL` and `CHALLENGE_LEVELS`, so changing the round structure re-seeds the daily. A live-play change that touches word validity, shop rolls or targets must leave those functions alone, or use separate live-only constants or rng keys. `seed_baseline.json` was re-recorded from v0.52a (Dec 2026), when the run went to five rounds and the daily was deliberately re-seeded; before that it came from v0.5h. Only re-record it (`--write`) if the daily is deliberately being re-seeded again.
@@ -48,3 +48,6 @@ python3 tools/patches/patch_051q.py index.html letterati_v0.51q.html
 4. Update the project doc for the version.
 
 Push live automatically once a build passes the checks (Adam's standing rule since Oct 20, 2026). No need to wait for his ok.
+
+## Header styles (v0.52e)
+Two header styles ship side by side: Paper (default) and Scorecard. The choice lives in localStorage `letterati_hud` and is set on the root as `data-hud="paper"|"card"`. The CSS is generated: edit `tools/drafts/header_options/{common,a,d}.css`, then `python3 tools/patches/build_header_css.py` and append to the look sheet. Run the layout check for both styles (Scorecard is taller and costs the SE one fit step).

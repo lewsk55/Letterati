@@ -1454,6 +1454,59 @@ html{font-size:17.5px}   /* was the browser default 16px: every rem-sized text g
 .hand-meta .icon-btn{white-space:nowrap;flex:0 1 auto;min-width:0;padding-left:10px;padding-right:10px}
 /* desk select: names fit their slots */
 .cs-slot .cs-sname{letter-spacing:0;font-size:.6rem}
+/* ---- v0.52e header styles, switchable in the pause menu (data-hud="paper" | "card") ---- */
+/* Paper (option A): no band, ink on the page, the progress bar is the hero */
+:root[data-hud="paper"] #hud,:root[data-theme="dark"][data-hud="paper"] #hud{backdrop-filter:none !important;border-radius:0 !important}
+:root[data-hud="paper"] #chalBanner .cb-desc{opacity:1}
+:root[data-hud="paper"] #hud #sideJob,:root[data-hud="paper"] #sideJob{border-radius:12px}
+:root[data-hud="paper"] #hud,:root[data-theme="dark"][data-hud="paper"] #hud{background:var(--page) !important;border-bottom:0 !important;box-shadow:none !important}
+:root[data-hud="paper"] #hud,:root[data-hud="paper"] #hud *{color:var(--ink)}
+:root[data-hud="paper"] #hud .lvl-word{color:var(--ink-soft)}
+:root[data-hud="paper"] #hud .coins,:root[data-hud="paper"] #hud .coins *{color:var(--pb-band) !important}
+:root[data-hud="paper"] #hud .hearts,:root[data-hud="paper"] #hud .hearts *{color:var(--oxblood) !important}
+:root[data-hud="paper"] #hud .score-now{font-size:1.7rem;font-weight:800;color:var(--ink)}
+:root[data-hud="paper"] #hud .target,:root[data-hud="paper"] #hud .target *{color:var(--ink-soft)}
+:root[data-hud="paper"] #hud .target b{color:var(--ink)}
+:root[data-hud="paper"] #hud .bar{height:14px !important;background:var(--pb-surface) !important;box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-shadow) !important;border-radius:999px}
+:root[data-hud="paper"] #hud #barFill{background:var(--pb-band) !important;border-radius:999px}
+:root[data-hud="paper"] #chalBanner .cb-tag{background:var(--oxblood) !important;color:#fff !important}
+:root[data-hud="paper"] #chalBanner .cb-name{color:var(--ink) !important}
+:root[data-hud="paper"] #chalBanner .cb-reward{color:var(--pb-teal) !important}
+:root[data-hud="paper"] #chalBanner .cb-desc{color:var(--ink-soft) !important}
+:root[data-hud="paper"] #hud #sideJob,:root[data-hud="paper"] #sideJob{background:var(--pb-surface) !important;box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-sky) !important}
+:root[data-theme="dark"][data-hud="paper"] #hud #sideJob{box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-shadow) !important}
+:root[data-hud="paper"] #hud #sideJob .sj-tag{background:var(--pb-teal) !important;color:#fff !important}
+:root[data-hud="paper"] #hud #sideJob .sj-pay{color:var(--pb-band) !important}
+/* Scorecard (option D): status row and score as outlined cards */
+:root[data-hud="card"] #hud,:root[data-theme="dark"][data-hud="card"] #hud{backdrop-filter:none !important;border-radius:0 !important}
+:root[data-hud="card"] #chalBanner .cb-desc{opacity:1}
+:root[data-hud="card"] #hud #sideJob,:root[data-hud="card"] #sideJob{border-radius:12px}
+:root[data-hud="card"] #hud,:root[data-theme="dark"][data-hud="card"] #hud{background:var(--page) !important;border-bottom:0 !important;box-shadow:none !important;padding-left:12px !important;padding-right:12px !important}
+:root[data-hud="card"] #hud,:root[data-hud="card"] #hud *{color:var(--ink)}
+:root[data-hud="card"] #hud .hud-row{background:var(--pb-surface);box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-shadow);border-radius:12px;padding:7px 12px 7px 52px;margin-bottom:8px}
+:root[data-hud="card"] #hud .pause-fab{top:calc(env(safe-area-inset-top,0px) + 12px) !important;left:19px !important;width:28px !important;height:28px !important;min-height:0 !important;box-shadow:none !important;font-size:.85rem !important}
+:root[data-hud="card"] #hud .progress-wrap{background:var(--pb-surface);box-shadow:inset 0 0 0 2px var(--pb-line), 3px 3px 0 var(--pb-band);border-radius:12px;padding:8px 12px 10px;margin-top:0 !important}
+:root[data-hud="card"] #hud .progress-meta{padding-left:0 !important}
+:root[data-hud="card"] #hud .lvl-word{color:var(--ink-soft)}
+:root[data-hud="card"] #hud .coins,:root[data-hud="card"] #hud .coins *{color:var(--pb-band) !important}
+:root[data-hud="card"] #hud .hearts,:root[data-hud="card"] #hud .hearts *{color:var(--oxblood) !important}
+:root[data-hud="card"] #hud .score-now{font-size:1.6rem;font-weight:800}
+:root[data-hud="card"] #hud .target,:root[data-hud="card"] #hud .target *{color:var(--ink-soft)}
+:root[data-hud="card"] #hud .target b{color:var(--ink)}
+:root[data-hud="card"] #hud .bar{height:12px !important;background:var(--pb-surface2) !important;box-shadow:inset 0 0 0 2px var(--pb-line) !important;border-radius:999px}
+:root[data-hud="card"] #hud #barFill{background:var(--pb-band) !important;border-radius:999px}
+:root[data-hud="card"] #chalBanner .cb-tag{background:var(--oxblood) !important;color:#fff !important}
+:root[data-hud="card"] #chalBanner .cb-reward{color:var(--pb-teal) !important}
+:root[data-hud="card"] #chalBanner .cb-desc{color:var(--ink-soft) !important}
+:root[data-hud="card"] #hud #sideJob,:root[data-hud="card"] #sideJob{background:var(--pb-surface2) !important;box-shadow:none !important;border-radius:10px}
+:root[data-hud="card"] #hud #sideJob .sj-tag{background:var(--pb-teal) !important;color:#fff !important}
+:root[data-hud="card"] #hud #sideJob .sj-pay{color:var(--pb-band) !important}
+/* pause menu: header style switch */
+.hud-seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 2px var(--pb-line), 2px 2px 0 var(--pb-shadow);overflow:hidden}
+.hud-seg button{min-height:38px;padding:6px 14px;border:0;background:var(--pb-surface);color:var(--ink);font:600 .85rem var(--ui);cursor:pointer}
+.hud-seg button+button{box-shadow:inset 2px 0 0 var(--pb-line)}
+.hud-seg button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.hud-seg button:focus-visible{outline:3px solid var(--pb-teal);outline-offset:-3px}
 
 </style>
 </head>
@@ -1850,6 +1903,12 @@ html{font-size:17.5px}   /* was the browser default 16px: every rem-sized text g
       <span class="opt-label">Dark mode</span>
       <button class="theme-switch" id="themeSwitchP" role="switch" aria-label="Toggle dark mode"><span class="knob" id="themeKnobP">☀️</span></button>
     </div>
+    <div class="opt-row">
+      <span class="opt-label">Header</span>
+      <span class="hud-seg" role="group" aria-label="Header style">
+        <button type="button" data-hud="paper" aria-pressed="true">Paper</button><button type="button" data-hud="card" aria-pressed="false">Scorecard</button>
+      </span>
+    </div>
     <button class="menu-btn alt" id="pauseHowtoBtn">How to Play</button>
     <button class="menu-btn alt" id="pauseExportBtn">Export this run's stats</button>
     <button class="menu-btn alt" id="pauseQuitBtn">Quit to title</button>
@@ -1917,7 +1976,7 @@ html{font-size:17.5px}   /* was the browser default 16px: every rem-sized text g
 <script src="letterati-dictionary.js"></script>
 <script src="letterati-verbs.js"></script>
 <script src="letterati-common.js"></script>
-<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52d",inferQuitOnPagehide:false};</script>
+<script>window.PBS_TELEMETRY_CONFIG={gameId:"letterati",gameVersion:"0.52e",inferQuitOnPagehide:false};</script>
 <script>
 /* ============================================================
    pbs-telemetry.js: PBS Games shared telemetry module (v1.1)
@@ -2385,7 +2444,7 @@ const TWO_LETTER_DROPPED = [];
 /* ============================================================
    Config / tunables
    ============================================================ */
-const VERSION = "0.52d";
+const VERSION = "0.52e";
 /* v0.51a analytics: PGames event stream (PBS Games Analytics Approach v1).
    Each call is one push onto the telemetry queue inside try/catch. The network
    runs on the module's own timer, so nothing here can slow scoring or throw into
@@ -11235,6 +11294,17 @@ function applyTheme(t){
   try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
 }
 function toggleTheme(){ applyTheme(currentTheme()==="dark"?"light":"dark"); haptic(12); }
+/* v0.52e: header style, Paper (default) or Scorecard, chosen in the pause menu. */
+const HUD_KEY="letterati_hud", HUD_STYLES=["paper","card"];
+function applyHudStyle(h, refit){
+  if(!HUD_STYLES.includes(h)) h="paper";
+  document.documentElement.setAttribute("data-hud", h);
+  document.querySelectorAll(".hud-seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.hud===h?"true":"false"));
+  try{ localStorage.setItem(HUD_KEY, h); }catch(e){}
+  if(refit){ const play=$("play"); if(play && !play.classList.contains("hidden") && typeof fitScreen==="function") fitScreen(true); }
+}
+(function initHud(){ let h="paper"; try{ h=localStorage.getItem(HUD_KEY)||"paper"; }catch(e){} applyHudStyle(h,false); })();
+document.querySelectorAll(".hud-seg button").forEach(b=>b.addEventListener("click",()=>{ applyHudStyle(b.dataset.hud,true); haptic(10); }));
 (function initTheme(){ let t="light"; try{ t=localStorage.getItem(THEME_KEY)||"light"; }catch(e){} applyTheme(t); })();
 ["themeSwitch","themeSwitchP"].forEach(id=>{ const b=$(id); if(b) b.addEventListener("click",toggleTheme); });
 $("trioPickCancel").addEventListener("click",()=>{ trioSelCard=null; $("trioPick").classList.add("hidden"); });
